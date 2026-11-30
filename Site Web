@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- =========================================================================
+         TITRE DE LA PAGE 
+         ========================================================================= -->
+    <title>Cyprien LAZZAROTTI-B | Portfolio BUT R&T 1re Année</title>
+
+    <!-- Chargement de Tailwind CSS pour un design moderne, rapide et responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuration de Tailwind (Police Inter & Palette personnalisée R&T) -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            950: '#0a0f1c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Police Google Fonts : Inter (texte) et Fira Code (tags techniques/réseaux) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icônes Lucide (légères et modernes pour le réseau/IT) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Effet subtil de grille réseau en arrière-plan */
+        .network-bg {
+            background-image: radial-gradient(rgba(6, 182, 212, 0.12) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        .dark .network-bg {
+            background-image: radial-gradient(rgba(34, 211, 238, 0.1) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 font-sans antialiased transition-colors duration-300 selection:bg-cyan-500 selection:text-white">
+
+    <!-- =========================================================================
+         1. BARRE DE NAVIGATION
+         ========================================================================= -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                
+                <!-- Logo / Initiales -->
+                <a href="#accueil" class="flex items-center gap-2 group">
+                    <div class="w-9 h-9 rounded-lg bg-cyan-600 dark:bg-cyan-500 text-white dark:text-slate-950 font-mono font-bold flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                        R&T
+                    </div>
+                    <span class="font-bold text-lg tracking-tight text-slate-900 dark:text-white">
+                        Cyprien<span class="text-cyan-600 dark:text-cyan-400">.LAZZAROTTI-B</span>
+                    </span>
+                </a>
+
+                <!-- Liens de navigation (Version Ordinateur) -->
+                <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
+                    <a href="#apropos" data-i18n="nav_about" class="text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">À propos</a>
+                    <a href="#competences" data-i18n="nav_skills" class="text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Compétences R&T</a>
+                    <a href="#projets" data-i18n="nav_projects" class="text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Projets / SAÉ</a>
+                    <a href="#formation" data-i18n="nav_education" class="text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Formation</a>
+                    <a href="#contact" data-i18n="nav_contact" class="text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Contrôles : Bouton Langue (FR/EN), Thème (Clair/Sombre) & Menu Mobile -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- BOUTON DE BASCULE BILINGUE FR / EN -->
+                    <button id="lang-toggle" aria-label="Changer de langue" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-cyan-300 border border-slate-200 dark:border-slate-700 hover:border-cyan-500 dark:hover:border-cyan-400 transition-all cursor-pointer">
+                        <i data-lucide="languages" class="w-3.5 h-3.5"></i>
+                        <span id="current-lang-label">FR</span>
+                        <span class="text-slate-400">/</span>
+                        <span id="other-lang-label" class="text-slate-400">EN</span>
+                    </button>
+
+                    <!-- Bouton Mode Clair / Sombre -->
+                    <button id="theme-toggle" aria-label="Changer le thème" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors cursor-pointer">
+                        <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                        <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                    </button>
+
+                    <!-- Bouton Menu Hamburger (Mobile) -->
+                    <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu déroulant Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-4 space-y-2">
+            <a href="#apropos" data-i18n="nav_about" class="mobile-link block py-2 px-3 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">À propos</a>
+            <a href="#competences" data-i18n="nav_skills" class="mobile-link block py-2 px-3 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Compétences R&T</a>
+            <a href="#projets" data-i18n="nav_projects" class="mobile-link block py-2 px-3 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Projets / SAÉ</a>
+            <a href="#formation" data-i18n="nav_education" class="mobile-link block py-2 px-3 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Formation</a>
+            <a href="#contact" data-i18n="nav_contact" class="mobile-link block py-2 px-3 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
+        </div>
+    </header>
+
+    <!-- =========================================================================
+         2. SECTION ACCUEIL / PRÉSENTATION RAPIDE
+         ========================================================================= -->
+    <section id="accueil" class="relative pt-28 pb-20 md:pt-36 md:pb-28 network-bg overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <!-- Badge de statut (Ex: Recherche d'alternance) -->
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-700 dark:text-cyan-300 text-xs font-mono font-medium mb-6">
+                    <span class="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></span>
+                    <span data-i18n="hero_badge">Disponible pour une alternance (Rentrée 2027)</span>
+                </div>
+
+                <!-- Nom et Prénom (À MODIFIER) -->
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
+                    Cyprien <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-blue-600 dark:from-cyan-400 dark:to-blue-400">LAZZAROTTI-BLANGARIN</span>
+                </h1>
+
+                <!-- Titre de la formation -->
+                <h2 data-i18n="hero_subtitle" class="text-xl sm:text-2xl font-semibold text-slate-700 dark:text-slate-300 mb-6">
+                    Étudiant en 1re année de BUT Réseaux & Télécommunications
+                </h2>
+
+                <!-- Accroche courte -->
+                <p data-i18n="hero_desc" class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-8 max-w-2xl">
+                    Passionné par l'administration des infrastructures réseaux, la cybersécurité et les systèmes Linux. Ce portfolio présente mes réalisations techniques et mon évolution au cours de ma formation.
+                </p>
+
+                <!-- Boutons d'action principaux -->
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="#projets" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-slate-950 font-semibold text-sm shadow-lg shadow-cyan-500/20 transition-all">
+                        <i data-lucide="folder-git-2" class="w-4 h-4"></i>
+                        <span data-i18n="hero_btn_projects">Voir mes projets / SAÉ</span>
+                    </a>
+
+                    <!-- SECTION À MODIFIER : Remplacer '#' par le chemin vers ton fichier PDF (ex: assets/CV_Prenom_Nom.pdf) -->
+                    <a href="#contact" onclick="showToast('info_cv')" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm border border-slate-200 dark:border-slate-700 transition-all">
+                        <i data-lucide="file-down" class="w-4 h-4 text-cyan-600 dark:text-cyan-400"></i>
+                        <span data-i18n="hero_btn_cv">Télécharger mon CV</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         3. SECTION À PROPOS
+         ========================================================================= -->
+    <section id="apropos" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Colonne Texte (7 colonnes) -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 text-cyan-600 dark:text-cyan-400 font-mono text-sm font-semibold">
+                        <span>01.</span>
+                        <span data-i18n="about_kicker">À PROPOS DE MOI</span>
+                    </div>
+                    <h3 data-i18n="about_title" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                        Construire et sécuriser les infrastructures numériques de demain
+                    </h3>
+                    <p data-i18n="about_p1" class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Actuellement en première année de Bachelor Universitaire de Technologie (BUT) Réseaux et Télécommunications à l'IUT de Bézirs, j'acquiers des bases solides en architecture réseau, téléphonie sur IP, administration système et développement d'outils informatiques.
+                    </p>
+                    <p data-i18n="about_p2" class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Curieux et rigoureux, j'aime comprendre comment les données circulent d'un point A à un point B et comment protéger ces échanges. Mon objectif est de poursuivre mon cursus en alternance dès la 2e année afin de mettre mes compétences au service d'une entreprise.
+                    </p>
+
+                    <!-- Petits indicateurs clés -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4">
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                            <div class="text-2xl font-bold text-cyan-600 dark:text-cyan-400 font-mono">BUT 1</div>
+                            <div data-i18n="about_stat1" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Spécialité R&T</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                            <div class="text-2xl font-bold text-cyan-600 dark:text-cyan-400 font-mono">3+</div>
+                            <div data-i18n="about_stat2" class="text-xs text-slate-500 dark:text-slate-400 mt-1">SAÉ réalisées</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 col-span-2 sm:col-span-1">
+                            <div class="text-2xl font-bold text-cyan-600 dark:text-cyan-400 font-mono">2027</div>
+                            <div data-i18n="about_stat3" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Objectif Alternance</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne Carte "Terminal / Profil" (5 colonnes) -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-slate-900 border border-slate-800 shadow-xl overflow-hidden font-mono text-xs sm:text-sm">
+                        <!-- Barre de fenêtre style terminal -->
+                        <div class="flex items-center justify-between px-4 py-3 bg-slate-850 border-b border-slate-800">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                            </div>
+                            <span class="text-slate-400 text-xs">etudiant@but-rt:~</span>
+                        </div>
+                        <!-- Contenu simulé d'un terminal Linux -->
+                        <div class="p-5 space-y-3 text-slate-300">
+                            <div>
+                                <span class="text-emerald-400">etudiant@but-rt</span>:<span class="text-cyan-400">~</span>$ cat profil.json
+                            </div>
+                            <pre class="text-slate-300 overflow-x-auto leading-relaxed">{
+  <span class="text-cyan-400">"formation"</span>: "BUT R&T - 1re année",
+  <span class="text-cyan-400">"localisation"</span>: "France",
+  <span class="text-cyan-400">"interets"</span>: [
+    "Réseaux & Routage",
+    "Cybersécurité",
+    "Administration Linux",
+    "Scripting Python"
+  ],
+  <span class="text-cyan-400">"objectif"</span>: "Alternance 2e année"
+}</pre>
+                            <div class="pt-1 flex items-center gap-1">
+                                <span class="text-emerald-400">etudiant@but-rt</span>:<span class="text-cyan-400">~</span>$ <span class="w-2 h-4 bg-cyan-400 inline-block animate-pulse"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         4. SECTION COMPÉTENCES 
+         ========================================================================= -->
+    <section id="competences" class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-12">
+                <div class="inline-flex items-center gap-2 text-cyan-600 dark:text-cyan-400 font-mono text-sm font-semibold mb-2">
+                    <span>02.</span>
+                    <span data-i18n="skills_kicker">COMPÉTENCES TECHNIQUES</span>
+                </div>
+                <h3 data-i18n="skills_title" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">
+                    Les 3 blocs de compétences du BUT R&T
+                </h3>
+                <p data-i18n="skills_subtitle" class="text-slate-600 dark:text-slate-400">
+                    Mes acquis techniques classés selon le programme national de première année, enrichis au fil des travaux pratiques et des SAÉ.
+                </p>
+            </div>
+
+            <!-- Grille des 3 compétences clés de 1re année -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- COMPÉTENCE 1 : ADMINISTRER -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all shadow-sm">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mb-5">
+                        <i data-lucide="server" class="w-6 h-6"></i>
+                    </div>
+                    <div class="text-xs font-mono text-cyan-600 dark:text-cyan-400 mb-1">UE 1.1 — ADMINISTRER</div>
+                    <h4 data-i18n="skill1_title" class="text-lg font-bold text-slate-900 dark:text-white mb-3">
+                        Administrer les réseaux et l'Internet
+                    </h4>
+                    <p data-i18n="skill1_desc" class="text-sm text-slate-600 dark:text-slate-400 mb-5 leading-relaxed">
+                        Configuration d'équipements actifs, adressage IP, routage statique et administration de base des systèmes d'exploitation.
+                    </p>
+                    <!-- Liste des outils / notions (Facile à compléter pendant l'année) -->
+                    <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                        <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">IPv4 / IPv6</span>
+                        <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">VLAN & Switching</span>
+                        <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Cisco IOS</span>
+                        <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Linux (Debian/Bash)</span>
+                        <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Wireshark</span>
+                    </div>
+                </div>
+
+                <!-- COMPÉTENCE 2 : CONNECTER -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all shadow-sm">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-5">
+                        <i data-lucide="radio" class="w-6 h-6"></i>
+                    </div>
+                    <div class="text-xs font-mono text-blue-600 dark:text-blue-400 mb-1">UE 1.2 — CONNECTER</div>
+                    <h4 data-i18n="skill2_title" class="text-lg font-bold text-slate-900 dark:text-white mb-3">
+                        Connecter les entreprises et les usagers
+                    </h4>
+                    <p data-i18n="skill2_desc" class="text-sm text-slate-600 dark:text-slate-400 mb-5 leading-relaxed">
+                        Déploiement des supports de transmission, mesure de signaux, accès Internet et mise en place de services de téléphonie.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                        <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Fibre Optique</span>
+                        <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Câblage RJ45</span>
+                        <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">ToIP / VoIP</span>
+                        <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Wi-Fi</span>
+                        <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Analyse spectrale</span>
+                    </div>
+                </div>
+
+                <!-- COMPÉTENCE 3 : PROGRAMMER / CRÉER -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all shadow-sm">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-5">
+                        <i data-lucide="code-2" class="w-6 h-6"></i>
+                    </div>
+                    <div class="text-xs font-mono text-emerald-600 dark:text-emerald-400 mb-1">UE 1.3 — PROGRAMMER</div>
+                    <h4 data-i18n="skill3_title" class="text-lg font-bold text-slate-900 dark:text-white mb-3">
+                        Créer des outils et applications informatiques pour les R&T
+                    </h4>
+                    <p data-i18n="skill3_desc" class="text-sm text-slate-600 dark:text-slate-400 mb-5 leading-relaxed">
+                        Développement de scripts d'automatisation, création de sites web dynamiques et gestion de données pour les réseaux.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                        <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Python</span>
+                        <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">HTML5 / CSS3</span>
+                        <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">JavaScript</span>
+                        <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Git / GitHub</span>
+                        <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">SQL (Bases)</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         5. SECTION PROJETS & SAÉ (SITUATIONS D'APPRENTISSAGE ET D'ÉVALUATION)
+         ========================================================================= -->
+    <section id="projets" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-cyan-600 dark:text-cyan-400 font-mono text-sm font-semibold mb-2">
+                        <span>03.</span>
+                        <span data-i18n="projects_kicker">PORTFOLIO & SAÉ</span>
+                    </div>
+                    <h3 data-i18n="projects_title" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                        Mes Projets et SAÉ de 1re année
+                    </h3>
+                </div>
+                <p data-i18n="projects_note" class="text-sm text-slate-500 dark:text-slate-400 max-w-md">
+                    Les SAÉ sont des projets concrets réalisés en équipe ou en autonomie pour valider les compétences du BUT.
+                </p>
+            </div>
+
+            <!-- =========================================================================
+                 GRILLE DES PROJETS / SAÉ
+                 ========================================================================= -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- PROJET 1 : SAÉ 1.01 -->
+                <article class="flex flex-col justify-between rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-lg hover:border-cyan-500/40 transition-all group">
+                    <div>
+                        <!-- En-tête visuel de la carte -->
+                        <div class="h-36 bg-gradient-to-br from-slate-800 to-slate-900 p-5 flex flex-col justify-between relative overflow-hidden">
+                            <div class="flex items-center justify-between z-10">
+                                <span class="px-2.5 py-1 rounded-md bg-cyan-500/20 text-cyan-300 font-mono text-xs font-semibold border border-cyan-500/30">
+                                    SAÉ 1.01
+                                </span>
+                                <i data-lucide="shield-check" class="w-6 h-6 text-cyan-400 opacity-80"></i>
+                            </div>
+                            <div class="font-mono text-xs text-slate-400 z-10">Semestre 1 • Cybersécurité</div>
+                        </div>
+
+                        <!-- Contenu textuel -->
+                        <div class="p-6">
+                            <h4 data-i18n="p1_title" class="text-lg font-bold text-slate-900 dark:text-white mb-2 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                                Sensibilisation à l'hygiène informatique
+                            </h4>
+                            <p data-i18n="p1_desc" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                                Audit des bonnes pratiques de sécurité (mots de passe, phishing, chiffrement), étude du guide de l'ANSSI et réalisation d'un support de sensibilisation.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Pied de carte : Technologies & Lien -->
+                    <div class="px-6 pb-6 pt-2">
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="px-2 py-0.5 text-xs font-mono rounded bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">ANSSI</span>
+                            <span class="px-2 py-0.5 text-xs font-mono rounded bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Linux</span>
+                            <span class="px-2 py-0.5 text-xs font-mono rounded bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Cryptographie</span>
+                        </div>
+                        <a href="https://www.canva.com/design/DAHZ9vX10hU/93Qa3lZCGJWk5s3hkxsI-A/edit" onclick="showToast('info_project')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline">
+                            <span data-i18n="project_details">Voir le compte-rendu</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- PROJET 2 : SAÉ 1.04 -->
+                <article class="flex flex-col justify-between rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-lg hover:border-cyan-500/40 transition-all group">
+                    <div>
+                        <div class="h-36 bg-gradient-to-br from-emerald-950 to-slate-900 p-5 flex flex-col justify-between relative overflow-hidden">
+                            <div class="flex items-center justify-between z-10">
+                                <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 font-mono text-xs font-semibold border border-emerald-500/30">
+                                    SAÉ 1.04
+                                </span>
+                                <i data-lucide="globe" class="w-6 h-6 text-emerald-400 opacity-80"></i>
+                            </div>
+                            <div class="font-mono text-xs text-slate-400 z-10">Semestre 1 • Développement Web</div>
+                        </div>
+
+                        <div class="p-6">
+                            <h4 data-i18n="p3_title" class="text-lg font-bold text-slate-900 dark:text-white mb-2 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                                Se présenter sur Internet
+                            </h4>
+                            <p data-i18n="p3_desc" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                                Création de ce portfolio professionnel bilingue (FR/EN) responsive, respect des normes W3C, accessibilité et hébergement via Git.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2">
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="px-2 py-0.5 text-xs font-mono rounded bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">HTML5</span>
+                            <span class="px-2 py-0.5 text-xs font-mono rounded bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Tailwind CSS</span>
+                            <span class="px-2 py-0.5 text-xs font-mono rounded bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">JavaScript</span>
+                        </div>
+                        <a href="#accueil" class="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline">
+                            <span data-i18n="project_code">Code source sur GitHub</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         6. SECTION FORMATION & CERTIFICATIONS
+         ========================================================================= -->
+    <section id="formation" class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-12">
+                <div class="inline-flex items-center gap-2 text-cyan-600 dark:text-cyan-400 font-mono text-sm font-semibold mb-2">
+                    <span>04.</span>
+                    <span data-i18n="edu_kicker">PARCOURS & CERTIFICATIONS</span>
+                </div>
+                <h3 data-i18n="edu_title" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                    Formation académique et certifications
+                </h3>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <!-- Colonne Timeline Diplômes (7 colonnes) -->
+                <div class="lg:col-span-7 space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-cyan-500 before:via-slate-300 dark:before:via-slate-700 before:to-transparent">
+                    
+                    <!-- Étape 1 : BUT R&T -->
+                    <div class="relative flex items-start gap-6">
+                        <div class="w-10 h-10 rounded-full bg-cyan-600 dark:bg-cyan-500 text-white dark:text-slate-950 flex items-center justify-center shrink-0 z-10 shadow-md">
+                            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex-1 shadow-sm">
+                            <span class="text-xs font-mono font-semibold text-cyan-600 dark:text-cyan-400">2026 — 2029 (En cours)</span>
+                            <h4 data-i18n="edu1_title" class="text-lg font-bold text-slate-900 dark:text-white mt-1">
+                                BUT Réseaux & Télécommunications (1re année)
+                            </h4>
+                            <div class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-2">IUT de Béziers • Université de Montpellier</div>
+                            <p data-i18n="edu1_desc" class="text-sm text-slate-600 dark:text-slate-400">
+                                Apprentissage des fondamentaux réseaux (modèle OSI, TCP/IP), télécommunications, administration système Linux/Windows et programmation.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Étape 2 : BTS -->
+                    <div class="relative flex items-start gap-6">
+                        <div class="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 flex items-center justify-center shrink-0 z-10">
+                            <i data-lucide="book-open" class="w-4 h-4"></i>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex-1 shadow-sm">
+                            <span class="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400">2026</span>
+                            <h4 data-i18n="edu2_title" class="text-lg font-bold text-slate-900 dark:text-white mt-1">
+                                Brevet de Technicien Supérieur (2 ans)
+                            </h4>
+                            <div class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-2">Lycée Jean-Moulin • Mention Assez bien</div>
+                            <p data-i18n="edu2_desc" class="text-sm text-slate-600 dark:text-slate-400">
+                                Spécialité Electrotechnique
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Étape 3 : Baccalauréat -->
+                    <div class="relative flex items-start gap-6">
+                        <div class="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 flex items-center justify-center shrink-0 z-10">
+                            <i data-lucide="book-open" class="w-4 h-4"></i>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex-1 shadow-sm">
+                            <span class="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400">2024</span>
+                            <h4 data-i18n="edu3_title" class="text-lg font-bold text-slate-900 dark:text-white mt-1">
+                                Baccalauréat Technologique STI2D
+                            </h4>
+                            <div class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-2">Lycée Sacré Coeur • Mention Assez bien</div>
+                            <p data-i18n="edu3_desc" class="text-sm text-slate-600 dark:text-slate-400">
+                                Spécialités Énergies et Environnement
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne Certifications & Badges (5 colonnes) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <h4 data-i18n="cert_heading" class="text-base font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                        <i data-lucide="award" class="w-5 h-5 text-cyan-600 dark:text-cyan-400"></i>
+                        <span>Certifications & Plateformes</span>
+                    </h4>
+
+                    <!-- Carte Certification 1 : Cisco NetAcad -->
+                    <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                        <div>
+                            <div class="font-semibold text-sm text-slate-900 dark:text-white">Cisco Networking Academy</div>
+                            <div data-i18n="cert1_desc" class="text-xs text-slate-500 dark:text-slate-400">CCNA 1 : Introduction to Networks (En cours)</div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-amber-500/10 text-amber-600 dark:text-amber-400">2026</span>
+                    </div>
+
+                    <!-- Carte Certification 2 : SecNumAcadémie (ANSSI) -->
+                    <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                        <div>
+                            <div class="font-semibold text-sm text-slate-900 dark:text-white">MOOC SecNumAcadémie (ANSSI)</div>
+                            <div data-i18n="cert2_desc" class="text-xs text-slate-500 dark:text-slate-400">Sensibilisation à la sécurité du numérique</div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">Validé</span>
+                    </div>
+
+                    <!-- Carte Certification 3 : Pix -->
+                    <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                        <div>
+                            <div class="font-semibold text-sm text-slate-900 dark:text-white">2 Certifications Pix (2024 & 2026)</div>
+                            <div data-i18n="cert3_desc" class="text-xs text-slate-500 dark:text-slate-400">Compétences numériques certifiées</div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">Certifié</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         7. SECTION CONTACT
+         ========================================================================= -->
+    <section id="contact" class="py-20 bg-white dark:bg-slate-900/50 border-t border-slate-200 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Informations & Réseaux professionnels (5 colonnes) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="inline-flex items-center gap-2 text-cyan-600 dark:text-cyan-400 font-mono text-sm font-semibold">
+                        <span>05.</span>
+                        <span data-i18n="contact_kicker">ME CONTACTER</span>
+                    </div>
+                    <h3 data-i18n="contact_title" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                        Échangeons autour d'un projet ou d'une alternance
+                    </h3>
+                    <p data-i18n="contact_desc" class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        Je suis à l'écoute des opportunités d'alternance pour ma 2e année de BUT R&T ainsi que de tout échange technique autour des réseaux et de la cybersécurité.
+                    </p>
+
+                    <!-- Liens directs (À MODIFIER AVEC TES VRAIS LIENS) -->
+                    <div class="space-y-3 pt-2">
+                        <a href="mailto:cyprien.lazzarotti-blangarin@etu.umontpellier.fr" class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500 transition-colors">
+                            <div class="w-10 h-10 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400">Email</div>
+                                <div class="text-sm font-semibold text-slate-900 dark:text-white">cyprien.lazzarotti-blangarin@etu.umontpellier.fr</div>
+                            </div>
+                        </a>
+
+                        <a href="www.linkedin.com/in/cyprien-lazzarotti-blangarin-b965ab444" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500 transition-colors">
+                            <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                                <i data-lucide="linkedin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400">LinkedIn</div>
+                                <div class="text-sm font-semibold text-slate-900 dark:text-white">linkedin.com/in/cyprien-lazzarotti-blangarin</div>
+                            </div>
+                        </a>
+
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500 transition-colors">
+                            <div class="w-10 h-10 rounded-lg bg-slate-500/10 text-slate-700 dark:text-slate-300 flex items-center justify-center">
+                                <i data-lucide="github" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400">GitHub</div>
+                                <div class="text-sm font-semibold text-slate-900 dark:text-white">github.com/prenom-nom</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Formulaire de contact Front-End (7 colonnes) -->
+                <div class="lg:col-span-7">
+                    <form id="contact-form" class="p-6 sm:p-8 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-5 shadow-sm">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="name" data-i18n="form_name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Votre Nom</label>
+                                <input type="text" id="name" required placeholder="Jean Dupont" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-cyan-500 transition-colors">
+                            </div>
+                            <div>
+                                <label for="email" data-i18n="form_email" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Votre Email</label>
+                                <input type="email" id="email" required placeholder="jean.dupont@entreprise.fr" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-cyan-500 transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="subject" data-i18n="form_subject" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Sujet</label>
+                            <input type="text" id="subject" required placeholder="Proposition d'alternance / Contact" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-cyan-500 transition-colors">
+                        </div>
+
+                        <div>
+                            <label for="message" data-i18n="form_message" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Message</label>
+                            <textarea id="message" rows="4" required placeholder="Bonjour..." class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-cyan-500 transition-colors"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-slate-950 font-semibold text-sm transition-all cursor-pointer">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span data-i18n="form_submit">Envoyer le message</span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         8. PIED DE PAGE (FOOTER)
+         ========================================================================= -->
+    <footer class="py-8 border-t border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-400">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                © 2026 <span class="font-semibold text-slate-700 dark:text-slate-300">Cyprien LAZZAROTTI-B</span> — <span data-i18n="footer_rights">Tous droits réservés.</span>
+            </div>
+            <div class="font-mono">
+                BUT Réseaux & Télécommunications • SAÉ 1.04
+            </div>
+        </div>
+    </footer>
+
+    <!-- Boîte de notification moderne (remplace les alert() natifs) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-sm shadow-xl border border-slate-700">
+            <i data-lucide="info" class="w-4 h-4 text-cyan-400 shrink-0"></i>
+            <span id="toast-message">Notification</span>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         9. JAVASCRIPT : GESTION BILINGUE (FR/EN), THÈME & INTERACTIONS
+         ========================================================================= -->
+    <script>
+        // Initialisation des icônes Lucide
+        lucide.createIcons();
+
+        /* =========================================================================
+           DICTIONNAIRE DE TRADUCTION (FRANÇAIS / ANGLAIS)
+           MODE D'EMPLOI :
+           1. Dans le HTML, ajoute l'attribut data-i18n="ta_cle" sur une balise texte.
+           2. Ajoute "ta_cle" ci-dessous dans 'fr' et dans 'en'.
+           ========================================================================= */
+        const translations = {
+            fr: {
+                // Navigation
+                nav_about: "À propos",
+                nav_skills: "Compétences R&T",
+                nav_projects: "Projets / SAÉ",
+                nav_education: "Formation",
+                nav_contact: "Contact",
+
+                // Hero
+                hero_badge: "Disponible pour une alternance (Rentrée 2027)",
+                hero_subtitle: "Étudiant en 1re année de BUT Réseaux & Télécommunications",
+                hero_desc: "Passionné par l'administration des infrastructures réseaux, la cybersécurité et les systèmes Linux. Ce portfolio présente mes réalisations techniques et mon évolution au cours de ma formation.",
+                hero_btn_projects: "Voir mes projets / SAÉ",
+                hero_btn_cv: "Télécharger mon CV",
+
+                // À propos
+                about_kicker: "À PROPOS DE MOI",
+                about_title: "Construire et sécuriser les infrastructures numériques de demain",
+                about_p1: "Actuellement en première année de Bachelor Universitaire de Technologie (BUT) Réseaux et Télécommunications à l'IUT de Béziers, j'acquiers des bases solides en architecture réseau, téléphonie sur IP, administration système et développement d'outils informatiques.",
+                about_p2: "Curieux et rigoureux, j'aime comprendre comment les données circulent d'un point A à un point B et comment protéger ces échanges. Mon objectif est de poursuivre mon cursus en alternance dès la 2e année afin de mettre mes compétences au service d'une entreprise.",
+                about_stat1: "Spécialité R&T",
+                about_stat2: "SAÉ réalisées",
+                about_stat3: "Objectif Alternance",
+
+                // Compétences
+                skills_kicker: "COMPÉTENCES TECHNIQUES",
+                skills_title: "Les 3 blocs de compétences du BUT R&T",
+                skills_subtitle: "Mes acquis techniques classés selon le programme national de première année, enrichis au fil des travaux pratiques et des SAÉ.",
+                skill1_title: "Administrer les réseaux et l'Internet",
+                skill1_desc: "Configuration d'équipements actifs, adressage IP, routage statique et administration de base des systèmes d'exploitation.",
+                skill2_title: "Connecter les entreprises et les usagers",
+                skill2_desc: "Déploiement des supports de transmission, mesure de signaux, accès Internet et mise en place de services de téléphonie.",
+                skill3_title: "Créer des outils et applications informatiques pour les R&T",
+                skill3_desc: "Développement de scripts d'automatisation, création de sites web dynamiques et gestion de données pour les réseaux.",
+
+                // Projets / SAÉ
+                projects_kicker: "PORTFOLIO & SAÉ",
+                projects_title: "Mes Projets et SAÉ de 1re année",
+                projects_note: "Les SAÉ sont des projets concrets réalisés en équipe ou en autonomie pour valider les compétences du BUT.",
+                p1_title: "Sensibilisation à l'hygiène informatique",
+                p1_desc: "Audit des bonnes pratiques de sécurité (mots de passe, phishing, chiffrement), étude du guide de l'ANSSI et réalisation d'un support de sensibilisation.",
+                p2_title: "S'initier aux réseaux informatiques",
+                p2_desc: "Conception d'un plan d'adressage IPv4, configuration de commutateurs (VLAN) et routeurs sur Cisco Packet Tracer, puis déploiement sur matériel réel.",
+                p3_title: "Se présenter sur Internet",
+                p3_desc: "Création de ce portfolio professionnel bilingue (FR/EN) responsive, respect des normes W3C, accessibilité et hébergement via Git.",
+                project_details: "Voir le compte-rendu",
+                project_code: "Code source sur GitHub",
+
+                // Formation Béziers
+                edu_kicker: "PARCOURS & CERTIFICATIONS",
+                edu_title: "Formation académique et certifications",
+                edu1_title: "BUT Réseaux & Télécommunications (1re année)",
+                edu1_desc: "Apprentissage des fondamentaux réseaux (modèle OSI, TCP/IP), télécommunications, administration système Linux/Windows et programmation.",
+                edu2_title: "Brevet de Technicien Supérieur (BTS - 2ans)",
+                edu2_desc: "Spécialité Electrotechnique",
+                edu3_title: "Baccalauréat Technologique (STI2D)",
+                edu3_desc: "Spécialités Énergie et Environnement.",
+                cert_heading: "Certifications & Plateformes",
+                cert1_desc: "CCNA 1 : Introduction to Networks (En cours)",
+                cert2_desc: "Sensibilisation à la sécurité du numérique",
+                cert3_desc: "Compétences numériques certifiées",
+
+                // Contact
+                contact_kicker: "ME CONTACTER",
+                contact_title: "Échangeons autour d'un projet ou d'une alternance",
+                contact_desc: "Je suis à l'écoute des opportunités d'alternance pour ma 2e année de BUT R&T ainsi que de tout échange technique autour des réseaux et de la cybersécurité.",
+                form_name: "Votre Nom",
+                form_email: "Votre Email",
+                form_subject: "Sujet",
+                form_message: "Message",
+                form_submit: "Envoyer le message",
+                footer_rights: "Tous droits réservés.",
+
+                // Messages système (Notifications)
+                info_cv: "Astuce : Lie ton fichier CV.pdf dans la balise <a> de ce bouton !",
+                info_project: "Astuce : Ajoute le lien vers ton rapport PDF ou dépôt GitHub ici.",
+                form_sent: "Merci ! Votre message a bien été simulé (pense à connecter Formspree ou un backend)."
+            },
+            en: {
+                // Navigation
+                nav_about: "About",
+                nav_skills: "N&T Skills",
+                nav_projects: "Projects / SAÉ",
+                nav_education: "Education",
+                nav_contact: "Contact",
+
+                // Hero
+                hero_badge: "Available for a Work-Study Program (Sept. 2027)",
+                hero_subtitle: "1st-Year Undergraduate Student in Networks & Telecommunications",
+                hero_desc: "Passionate about network infrastructure administration, cybersecurity, and Linux systems. This portfolio showcases my technical projects and progress throughout my degree.",
+                hero_btn_projects: "View My Projects",
+                hero_btn_cv: "Download Resume (CV)",
+
+                // About
+                about_kicker: "ABOUT ME",
+                about_title: "Building and securing tomorrow's digital infrastructures",
+                about_p1: "Currently in my first year of a Bachelor of Technology (BUT) in Networks and Telecommunications at the IUT of [Your City], I am building strong foundations in network architecture, VoIP, system administration, and IT tool development.",
+                about_p2: "Curious and detail-oriented, I enjoy understanding how data travels from point A to point B and how to secure those communications. My goal is to pursue a work-study program (apprenticeship) in my 2nd year to apply my skills within a company.",
+                about_stat1: "N&T Major",
+                about_stat2: "Completed Projects",
+                about_stat3: "Apprenticeship Goal",
+
+                // Skills
+                skills_kicker: "TECHNICAL SKILLS",
+                skills_title: "The 3 Core Competency Blocks of BUT N&T",
+                skills_subtitle: "My technical skills categorized according to the national first-year curriculum, continuously updated through labs and projects.",
+                skill1_title: "Administer Networks and the Internet",
+                skill1_desc: "Configuration of active network devices, IP addressing, static routing, and fundamental operating system administration.",
+                skill2_title: "Connect Businesses and Users",
+                skill2_desc: "Deployment of transmission media, signal measurement, Internet access setup, and IP telephony services.",
+                skill3_title: "Create IT Tools and Applications for N&T",
+                skill3_desc: "Development of automation scripts, responsive web development, and data management for network operations.",
+
+                // Projects
+                projects_kicker: "PORTFOLIO & LABS",
+                projects_title: "1st-Year Projects & Assessments (SAÉ)",
+                projects_note: "SAÉs are hands-on team or individual projects designed to validate real-world engineering skills.",
+                p1_title: "Cyber Hygiene & Security Awareness",
+                p1_desc: "Audit of security best practices (passwords, phishing, encryption), analysis of ANSSI guidelines, and creation of an awareness guide.",
+                p2_title: "Introduction to Computer Networks",
+                p2_desc: "Design of an IPv4 addressing plan, switch (VLAN) and router configuration on Cisco Packet Tracer, followed by physical hardware deployment.",
+                p3_title: "Building an Online Presence",
+                p3_desc: "Creation of this bilingual (FR/EN) responsive professional portfolio adhering to W3C standards, accessibility, and Git version control.",
+                project_details: "View Project Report",
+                project_code: "Source Code on GitHub",
+
+                // Education
+                edu_kicker: "EDUCATION & CERTIFICATIONS",
+                edu_title: "Academic Background and Certifications",
+                edu1_title: "Bachelor of Technology (BUT) in Networks & Telecoms (Year 1)",
+                edu1_desc: "Studying network fundamentals (OSI model, TCP/IP), telecommunications, Linux/Windows system administration, and programming.",
+                edu2_title: "High School Diploma (Science & Digital Technologies)",
+                edu2_desc: "Majored in Computer Science (NSI) and Mathematics.",
+				edu3_title: "Technological Baccalaureate in Industrial Engineering and Sustainable Development",
+                edu3_desc: "Major in Energy and Environment",
+                cert_heading: "Certifications & Platforms",
+                cert1_desc: "CCNA 1: Introduction to Networks (In progress)",
+                cert2_desc: "ANSSI Digital Security Awareness MOOC",
+                cert3_desc: "Certified Digital Skills",
+
+                // Contact
+                contact_kicker: "GET IN TOUCH",
+                contact_title: "Let's discuss a project or an apprenticeship",
+                contact_desc: "I am actively looking for a work-study opportunity for my 2nd year of BUT N&T and am always open to discussing networks and cybersecurity.",
+                form_name: "Your Name",
+                form_email: "Your Email",
+                form_subject: "Subject",
+                form_message: "Message",
+                form_submit: "Send Message",
+                footer_rights: "All rights reserved.",
+
+                // System notifications
+                info_cv: "Tip: Link your Resume.pdf file inside this button's <a> tag!",
+                info_project: "Tip: Add a link to your PDF report or GitHub repository here.",
+                form_sent: "Thank you! Your message submission was simulated."
+            }
+        };
+
+        // État actuel de la langue (sauvegardé dans le navigateur)
+        let currentLang = localStorage.getItem('portfolio_lang') || 'fr';
+
+        // Fonction pour appliquer la langue choisie à toute la page
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('portfolio_lang', lang);
+            document.documentElement.lang = lang;
+
+            // Mise à jour visuelle du bouton FR / EN dans la navbar
+            const currentLabel = document.getElementById('current-lang-label');
+            const otherLabel = document.getElementById('other-lang-label');
+            if (lang === 'fr') {
+                currentLabel.textContent = 'FR';
+                currentLabel.className = 'text-cyan-600 dark:text-cyan-300 font-bold';
+                otherLabel.textContent = 'EN';
+                otherLabel.className = 'text-slate-400 font-normal';
+            } else {
+                currentLabel.textContent = 'EN';
+                currentLabel.className = 'text-cyan-600 dark:text-cyan-300 font-bold';
+                otherLabel.textContent = 'FR';
+                otherLabel.className = 'text-slate-400 font-normal';
+            }
+
+            // Parcours tous les éléments ayant l'attribut data-i18n
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+        }
+
+        // Écouteur sur le bouton de changement de langue
+        document.getElementById('lang-toggle').addEventListener('click', () => {
+            const nextLang = currentLang === 'fr' ? 'en' : 'fr';
+            setLanguage(nextLang);
+        });
+
+        // Initialisation de la langue au chargement
+        setLanguage(currentLang);
+
+        /* =========================================================================
+           GESTION DU THÈME (MODE SOMBRE / MODE CLAIR)
+           ========================================================================= */
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlEl = document.documentElement;
+
+        // Vérifie la préférence enregistrée
+        if (localStorage.getItem('portfolio_theme') === 'light') {
+            htmlEl.classList.remove('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            const isDark = htmlEl.classList.contains('dark');
+            localStorage.setItem('portfolio_theme', isDark ? 'dark' : 'light');
+        });
+
+        /* =========================================================================
+           GESTION DU MENU MOBILE
+           ========================================================================= */
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Ferme le menu mobile quand on clique sur un lien
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        /* =========================================================================
+           SYSTÈME DE NOTIFICATIONS (TOAST) & FORMULAIRE
+           ========================================================================= */
+        let toastTimeout;
+        function showToast(translationKey) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            
+            toastMsg.textContent = translations[currentLang][translationKey] || translationKey;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 4000);
+        }
+
+        // Simulation d'envoi du formulaire de contact
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showToast('form_sent');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
